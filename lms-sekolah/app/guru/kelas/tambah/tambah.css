@@ -1,0 +1,397 @@
+/* =========================================================
+   HALAMAN TAMBAH KELAS  (/guru/kelas/tambah)
+   Memakai token warna dari .tc-layout (guru.css)
+========================================================= */
+
+.tmb-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1000px;
+}
+
+/* ---------- JUDUL ---------- */
+
+.tmb-head h1 {
+  margin: 8px 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--maroon);
+}
+
+.tmb-head p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.tc-layout .tmb-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tc-layout .tmb-back:hover {
+  color: var(--red-deep);
+}
+
+.tmb-back svg {
+  transform: rotate(90deg);
+}
+
+/* ---------- STATUS MUAT ---------- */
+
+.tmb-state {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tmb-state.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--red-deep);
+}
+
+.tmb-state.error p {
+  margin: 0;
+}
+
+.tmb-retry {
+  padding: 8px 16px;
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red-deep);
+  cursor: pointer;
+}
+
+.tmb-retry:hover {
+  background: #ffe3de;
+}
+
+/* ---------- FORM ---------- */
+
+.tmb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tmb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tmb-card {
+  padding: 20px;
+  border: 1px solid #f0584c;
+  border-radius: 4px;
+  background: #fff6f4;
+}
+
+.tmb-card h2 {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.tmb-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tmb-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--red-deep);
+}
+
+.tmb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.tmb-field:last-child {
+  margin-bottom: 0;
+}
+
+.tmb-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.tmb-field input,
+.tmb-select select {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #e6bdb7;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  outline: 0;
+}
+
+.tmb-field input::placeholder {
+  color: #a8928e;
+}
+
+.tmb-field input:focus,
+.tmb-select select:focus,
+.tmb-search input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(238, 29, 18, 0.12);
+}
+
+.tmb-field [aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.tmb-field em {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--red-deep);
+}
+
+.tmb-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tmb-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tmb-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 34px;
+  cursor: pointer;
+}
+
+.tmb-select svg {
+  position: absolute;
+  right: 10px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+/* ---------- DAFTAR SISWA ---------- */
+
+.tmb-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.tmb-search svg {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.tmb-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 36px;
+  border: 1px solid #e6bdb7;
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  outline: 0;
+}
+
+.tmb-list {
+  max-height: 280px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid #f0cfca;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.tmb-list li + li {
+  border-top: 1px solid #f7e3e0;
+}
+
+.tmb-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.tmb-check:hover {
+  background: #fff3f1;
+}
+
+.tmb-check input {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  accent-color: var(--red);
+}
+
+.tmb-person {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tmb-person strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tmb-person small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.tmb-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tmb-clear {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red-deep);
+  cursor: pointer;
+}
+
+.tmb-clear:hover {
+  text-decoration: underline;
+}
+
+/* ---------- AKSI ---------- */
+
+.tmb-alert {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f0584c;
+  border-radius: 4px;
+  background: #ffe3de;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red-deep);
+}
+
+.tmb-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.tc-layout .tmb-cancel {
+  padding: 10px 20px;
+  border: 1px solid var(--maroon);
+  border-radius: 2px;
+  background: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+.tc-layout .tmb-cancel:hover {
+  background: #ffe3de;
+}
+
+.tmb-submit {
+  padding: 10px 24px;
+  border: 1px solid var(--red);
+  border-radius: 2px;
+  background: var(--red);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tmb-submit:hover:not(:disabled) {
+  background: var(--red-deep);
+}
+
+.tmb-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 860px) {
+  .tmb-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .tmb-head h1 {
+    font-size: 26px;
+  }
+
+  .tmb-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tmb-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .tc-layout .tmb-cancel,
+  .tmb-submit {
+    text-align: center;
+  }
+}

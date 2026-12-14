@@ -1,0 +1,184 @@
+
+.tambah-kelas-page {
+  width: 100%;
+  padding: 28px;
+  color: #1e293b;
+}
+
+.tambah-kelas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.tambah-kelas-header h1 {
+  margin: 0 0 7px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.tambah-kelas-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.btn-kembali,
+.btn-batal,
+.btn-simpan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-kembali {
+  color: #334155;
+  background: #f1f5f9;
+}
+
+.btn-kembali:hover,
+.btn-batal:hover {
+  background: #e2e8f0;
+}
+
+.tambah-kelas-card {
+  width: 100%;
+  max-width: 760px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  color: #1e293b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.form-group input::placeholder {
+  color: #94a3b8;
+}
+
+.form-hint {
+  color: #dc6b13;
+  font-size: 12px;
+}
+
+.form-link {
+  width: fit-content;
+  color: #ea580c;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.form-link:hover {
+  text-decoration: underline;
+}
+
+.form-error {
+  margin-bottom: 20px;
+  padding: 12px 15px;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.loading-text {
+  padding: 20px 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.btn-batal {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.btn-simpan {
+  color: #ffffff;
+  background: #f97316;
+  border: none;
+}
+
+.btn-simpan:hover:not(:disabled) {
+  background: #ea580c;
+}
+
+.btn-simpan:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .tambah-kelas-page {
+    padding: 16px;
+  }
+
+  .tambah-kelas-header {
+    align-items: flex-start;
+  }
+
+  .tambah-kelas-card {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn-batal,
+  .btn-simpan {
+    width: 100%;
+  }
+}

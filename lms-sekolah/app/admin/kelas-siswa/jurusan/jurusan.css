@@ -1,0 +1,216 @@
+
+.jur-page {
+  padding: 24px;
+  width: 100%;
+  color: #1e293b;
+}
+
+.jur-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.jur-head h1 {
+  font-size: 26px;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.jur-head p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.jur-back {
+  padding: 11px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.jur-card {
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+}
+
+.jur-card h2 {
+  font-size: 17px;
+  margin: 0 0 22px;
+}
+
+.jur-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.jur-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.jur-group.full {
+  grid-column: 1 / -1;
+}
+
+.jur-group label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.jur-group input,
+.jur-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.jur-group input:focus,
+.jur-group textarea:focus {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, .12);
+}
+
+.jur-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.jur-submit,
+.jur-cancel {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jur-submit {
+  background: #f59e0b;
+  color: white;
+}
+
+.jur-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.jur-cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.jur-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.jur-table-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jur-table-head h2 {
+  margin: 0 0 18px;
+}
+
+.jur-table-head span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.jur-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.jur-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.jur-table th,
+.jur-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 13px;
+}
+
+.jur-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.jur-row-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.jur-edit,
+.jur-delete {
+  padding: 7px 11px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jur-edit {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.jur-delete {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.jur-empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px !important;
+}
+
+@media (max-width: 768px) {
+  .jur-page {
+    padding: 16px;
+  }
+
+  .jur-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .jur-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jur-group.full {
+    grid-column: auto;
+  }
+}
