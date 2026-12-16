@@ -1,0 +1,295 @@
+/* =========================================================
+   HALAMAN KELAS SAYA  (/guru/kelas)
+   Memakai token warna dari .tc-layout (guru.css)
+========================================================= */
+
+.kls-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1200px;
+}
+
+/* ---------- JUDUL ---------- */
+
+.kls-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.kls-head h1 {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--maroon);
+}
+
+.kls-head p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.kls-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.kls-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 9px 36px 9px 14px;
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.kls-select svg {
+  position: absolute;
+  right: 10px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+/* ---------- STATUS MUAT ---------- */
+
+.kls-state {
+  margin: 0;
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.kls-state.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--red-deep);
+}
+
+.kls-state.error p {
+  margin: 0;
+}
+
+.kls-retry {
+  padding: 8px 16px;
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red-deep);
+  cursor: pointer;
+}
+
+.kls-retry:hover {
+  background: #ffe3de;
+}
+
+/* ---------- GRID ---------- */
+
+.kls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ---------- KARTU KELAS ---------- */
+
+.kls-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid #f0584c;
+  border-radius: 4px;
+  background: #fff6f4;
+}
+
+.kls-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kls-menu {
+  position: absolute;
+  z-index: 5;
+  top: 28px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(43, 26, 26, 0.12);
+}
+
+.kls-menu a,
+.kls-menu button {
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  font: inherit;
+  font-size: 11px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.kls-menu a:hover,
+.kls-menu button:hover {
+  background: #fff1ee;
+}
+
+.kls-menu button {
+  color: var(--red-deep);
+}
+
+.kls-tag {
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #f5d9d6;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--maroon);
+}
+
+.kls-kebab {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.kls-kebab:hover {
+  background: #ffe3de;
+}
+
+.kls-card h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.kls-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.kls-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.kls-info li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kls-info svg {
+  flex: none;
+  color: var(--red-deep);
+}
+
+.tc-layout .kls-btn {
+  display: block;
+  margin-top: auto;
+  padding: 9px 12px;
+  border: 1px solid var(--maroon);
+  border-radius: 2px;
+  background: #fff;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--maroon);
+  transition: background 0.15s ease;
+}
+
+.tc-layout .kls-btn:hover {
+  background: #ffe3de;
+}
+
+/* ---------- KARTU TAMBAH ---------- */
+
+.kls-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 240px;
+  border: 2px dashed var(--red);
+  border-radius: 4px;
+  background: #fff3f1;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: background 0.15s ease;
+}
+
+.kls-add:hover {
+  background: #ffeae6;
+}
+
+.kls-add-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #f9d9d5;
+  color: var(--red-deep);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1100px) {
+  .kls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .kls-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kls-head h1 {
+    font-size: 26px;
+  }
+}

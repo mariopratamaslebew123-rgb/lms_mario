@@ -1,0 +1,684 @@
+/* =========================================================
+   HALAMAN DASHBOARD  (/admin)
+   Memakai token warna dari admin.css (.admin-layout)
+========================================================= */
+
+.db-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.db-page h2,
+.db-page h3 {
+  font-family: var(--font-head);
+}
+
+/* ---------- JUDUL ---------- */
+
+.db-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.db-heading h1 {
+  font-family: var(--font-head);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--primary);
+}
+
+.db-heading p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.admin-layout .db-btn-primary {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 24px;
+  border-radius: 2px;
+  background: var(--primary);
+
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  transition: background 0.15s ease;
+}
+
+.admin-layout .db-btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+/* ---------- KARTU DASAR ---------- */
+
+.db-card {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+}
+
+.db-row {
+  display: grid;
+  gap: 24px;
+}
+
+.db-row-chart {
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+.db-row-log {
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: start;
+}
+
+.db-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- STATISTIK ---------- */
+
+.db-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.db-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.db-stat-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.db-stat-icon.orange { background: var(--primary-soft); color: var(--primary-dark); }
+.db-stat-icon.slate  { background: var(--band);         color: var(--text); }
+.db-stat-icon.blue   { background: var(--blue-soft);    color: var(--blue-deep); }
+.db-stat-icon.green  { background: var(--green-soft);   color: var(--green-deep); }
+
+.db-stat-label {
+  display: block;
+  margin-bottom: 2px;
+
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.db-stat-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+
+.db-stat-row strong {
+  font-family: var(--font-head);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.db-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.db-trend.up   { color: var(--green-text); }
+.db-trend.down { color: #dc2626; }
+
+/* ---------- KEPALA KARTU ---------- */
+
+.db-card-head,
+.db-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 18px 24px;
+  background: var(--band);
+}
+
+.db-card-head h2,
+.db-band h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.db-card-head p {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.db-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.admin-layout .db-link:hover {
+  text-decoration: underline;
+}
+
+.db-select {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.db-select select {
+  appearance: none;
+  -webkit-appearance: none;
+
+  height: 38px;
+  min-width: 140px;
+  padding: 0 36px 0 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  outline: 0;
+}
+
+.db-select select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(245, 130, 32, 0.2);
+}
+
+.db-select .icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  color: var(--text);
+  pointer-events: none;
+}
+
+/* ---------- GRAFIK ---------- */
+
+.db-chart {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.db-chart-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.db-plot {
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  padding-top: 12px;
+  border-bottom: 1px solid var(--band);
+}
+
+.db-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.db-bars {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+}
+
+.db-bar {
+  width: min(24px, 38%);
+  min-height: 4px;
+  border-radius: 2px 2px 0 0;
+}
+
+.db-bar.siswa { background: var(--primary); }
+.db-bar.guru  { background: var(--primary-soft); }
+
+.db-day {
+  padding-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.db-legend {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.db-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.dot.siswa { background: var(--primary); }
+.dot.guru  { background: var(--primary-soft); border: 1px solid #f5c9a0; }
+
+/* ---------- KESEHATAN SISTEM ---------- */
+
+.db-health {
+  padding: 22px;
+  border-left: 4px solid var(--green);
+}
+
+.db-health-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.db-health-head h2 {
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.db-health-head p {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.db-optimal {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 2px;
+  background: var(--green-soft);
+
+  color: var(--green-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.db-health-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.db-health-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.db-health-meta strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.db-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--band);
+}
+
+.db-progress span {
+  display: block;
+  height: 100%;
+}
+
+.db-progress .green  { background: var(--green); }
+.db-progress .orange { background: var(--primary); }
+.db-progress .red    { background: var(--red); }
+
+/* ---------- SERVER ---------- */
+
+.db-server {
+  position: relative;
+  flex: 1;
+  min-height: 190px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.db-server-map {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(245, 130, 32, 0.28) 0 5px, transparent 6px),
+    radial-gradient(circle at 70% 30%, rgba(245, 130, 32, 0.12) 0 22px, transparent 23px),
+    radial-gradient(rgba(71, 85, 105, 0.2) 1px, transparent 1.5px) 0 0 / 14px 14px;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 92%);
+  mask-image: linear-gradient(180deg, #000 30%, transparent 92%);
+}
+
+.db-server-info {
+  position: relative;
+  width: 100%;
+  padding: 22px;
+}
+
+.db-server-info h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.db-server-info p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.db-latency {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-text);
+}
+
+/* ---------- LOG ---------- */
+
+.db-log {
+  min-height: 330px;
+  overflow: hidden;
+}
+
+.db-table-wrap {
+  overflow-x: auto;
+}
+
+.db-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.db-table th {
+  padding: 14px 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.db-table td {
+  height: 66px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--band);
+
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.db-table th:first-child,
+.db-table td:first-child {
+  padding-left: 24px;
+}
+
+.db-table tbody tr:hover {
+  background: var(--bg);
+}
+
+.db-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.db-avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  object-fit: cover;
+
+  border-radius: 12px;
+  background: var(--band);
+
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.db-action {
+  max-width: 200px;
+}
+
+.db-time {
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.db-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 2px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.db-badge.sukses { background: var(--green-soft); color: var(--green-deep); }
+.db-badge.info   { background: var(--blue-soft);  color: var(--blue-deep); }
+.db-badge.gagal  { background: var(--red-soft);   color: var(--red-deep); }
+
+/* ---------- AKSI CEPAT ---------- */
+
+.db-quick {
+  padding: 22px;
+}
+
+.db-quick h2 {
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.db-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.db-quick-item {
+  min-height: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: 1px solid var(--line);
+  border-radius: 2px;
+
+  color: var(--primary-dark);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.db-quick-item strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.db-quick-item:hover {
+  background: #fff8f1;
+  border-color: var(--primary);
+}
+
+/* ---------- PEMBARUAN SISTEM ---------- */
+
+.db-update {
+  position: relative;
+  overflow: hidden;
+
+  padding: 26px 24px 24px;
+  border-radius: 2px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.db-update::after {
+  content: "";
+  position: absolute;
+  top: -36px;
+  right: -36px;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.db-update h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.db-update p {
+  max-width: 300px;
+  margin-bottom: 22px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.db-pill-button {
+  position: relative;
+  z-index: 1;
+  height: 36px;
+  padding: 0 22px;
+
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+
+  color: var(--primary-dark);
+  font-size: 14px;
+  font-weight: 700;
+
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.db-pill-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(122, 55, 0, 0.25);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1200px) {
+  .db-row-chart,
+  .db-row-log {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .db-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .db-heading h1 {
+    font-size: 26px;
+  }
+
+  .admin-layout .db-btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .db-stats,
+  .db-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .db-chart-body {
+    padding: 16px;
+  }
+
+  .db-table th:first-child,
+  .db-table td:first-child {
+    padding-left: 16px;
+  }
+}

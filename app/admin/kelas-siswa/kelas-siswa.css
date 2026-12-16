@@ -1,0 +1,389 @@
+/* =========================================================
+   HALAMAN KELAS & SISWA  (/admin/kelas-siswa)
+   Memakai token warna dari admin.css (.admin-layout)
+========================================================= */
+
+.ks-page {
+  --ks-border: #dfe3ea;
+  --ks-band: #dde5ef;
+  --ks-head: #f1f4f9;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-family: var(--font-head);
+}
+
+/* ---------- JUDUL ---------- */
+
+.ks-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ks-head h1 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--primary);
+}
+
+.ks-head p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.admin-layout .ks-btn-primary {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 24px;
+  border-radius: 2px;
+  background: var(--primary);
+
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  transition: background 0.15s ease;
+}
+
+.admin-layout .ks-btn-primary:hover {
+  background: #e0731a;
+}
+
+/* ---------- PENCARIAN & FILTER ---------- */
+
+.ks-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  padding: 16px 12px;
+  border: 1px solid var(--ks-border);
+  background: #fff;
+}
+
+.ks-search {
+  position: relative;
+  flex: 0 1 303px;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+}
+
+.ks-search svg {
+  position: absolute;
+  left: 12px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.ks-search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px 0 40px;
+
+  border: 1px solid var(--ks-border);
+  border-radius: 2px;
+  background: #fff;
+
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  outline: 0;
+}
+
+.ks-search input::placeholder {
+  color: var(--muted);
+}
+
+.ks-search input:focus,
+.ks-select select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(245, 130, 32, 0.2);
+}
+
+.ks-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.ks-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ks-select select {
+  appearance: none;
+  -webkit-appearance: none;
+
+  height: 40px;
+  min-width: 140px;
+  padding: 0 36px 0 16px;
+
+  border: 1px solid var(--ks-border);
+  border-radius: 2px;
+  background: #fff;
+
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  outline: 0;
+  cursor: pointer;
+}
+
+.ks-select svg {
+  position: absolute;
+  right: 10px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.ks-filter-btn {
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 16px;
+  border: 1px solid var(--ks-border);
+  border-radius: 2px;
+  background: var(--ks-head);
+
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ks-filter-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+/* ---------- KARTU TABEL ---------- */
+
+.ks-card {
+  overflow: hidden;
+  border: 1px solid var(--ks-border);
+  background: #fff;
+}
+
+.ks-band {
+  padding: 18px 20px;
+  background: var(--ks-band);
+}
+
+.ks-band h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.ks-table-wrap {
+  overflow-x: auto;
+}
+
+.ks-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.ks-table th {
+  padding: 16px;
+  background: var(--ks-head);
+  border-bottom: 1px solid var(--ks-border);
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.ks-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--ks-border);
+  vertical-align: middle;
+
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.ks-table th:first-child,
+.ks-table td:first-child {
+  padding-left: 20px;
+}
+
+.ks-table .center {
+  text-align: center;
+}
+
+.ks-table tbody tr:hover {
+  background: #fafbfe;
+}
+
+.ks-nama {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ks-wali {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.ks-avatar {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  object-fit: cover;
+
+  border-radius: 50%;
+  background: var(--nav-active);
+
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ks-empty {
+  padding: 32px 16px !important;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- ACTIONS ---------- */
+
+.ks-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.admin-layout .ks-icon-btn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.admin-layout .ks-icon-btn.edit {
+  color: var(--primary);
+}
+
+.admin-layout .ks-icon-btn.delete {
+  color: #dc2626;
+}
+
+.admin-layout .ks-icon-btn.edit:hover {
+  background: var(--primary-soft);
+}
+
+.admin-layout .ks-icon-btn.delete:hover {
+  background: var(--red-soft);
+}
+
+/* ---------- FOOTER TABEL + PAGINATION ---------- */
+
+.ks-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  padding: 14px 20px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.ks-pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ks-page-btn {
+  min-width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+
+  padding: 0 8px;
+  border: 1px solid var(--ks-border);
+  border-radius: 2px;
+  background: #fff;
+
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.ks-page-btn:hover:not(:disabled):not(.active) {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.ks-page-btn.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.ks-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 640px) {
+  .ks-head h1 {
+    font-size: 26px;
+  }
+
+  .admin-layout .ks-btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ks-toolbar-right {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .ks-select {
+    flex: 1;
+  }
+
+  .ks-select select {
+    width: 100%;
+  }
+}
